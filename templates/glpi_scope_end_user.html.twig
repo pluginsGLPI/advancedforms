@@ -42,7 +42,7 @@
     </label>
 </div>
 
-<script type="module">
+<script nonce="{{ csp_nonce() }}" type="module">
     import { AfGlpiScopeQuestion } from '/plugins/advancedforms/js/modules/AfGlpiScopeQuestion.js';
     new AfGlpiScopeQuestion(document.getElementById('{{ container_id }}'));
 </script>

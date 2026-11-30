@@ -33,6 +33,7 @@
 
 namespace GlpiPlugin\Advancedforms\Model\AccessControl;
 
+use Session;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\DBAL\JsonFieldInterface;
@@ -134,7 +135,7 @@ final class LanguageAccessControl implements ControlTypeInterface
 
         // Deny (not Abstain) so the language restricts every other policy:
         // "All users" + this policy means "all users using a listed language".
-        $language = \Session::getLanguage();
+        $language = Session::getLanguage();
         if (!in_array($language, $config->getLanguages(), true)) {
             return AccessVote::Deny;
         }

@@ -840,7 +840,7 @@ final class TreeCascadeDropdownQuestionTest extends QuestionTypeTestCase
             'entities_id'       => $entity_id,
         ]);
 
-        $language = \Session::getLanguage();
+        $language = Session::getLanguage();
         foreach ([[$hardware, 'Hardware'], [$screen, 'Screen'], [$software, 'Software']] as [$category, $translation]) {
             $this->createItem(DropdownTranslation::class, [
                 'itemtype' => ITILCategory::class,

@@ -36,7 +36,9 @@ namespace GlpiPlugin\Advancedforms\Model\QuestionType;
 use DBmysql;
 use CommonTreeDropdown;
 use DropdownTranslation;
-use Glpi\DBAL\QueryExpression;
+use Glpi\DBAL\QueryFunction;
+use Glpi\DBAL\QueryIdentifier;
+use Glpi\DBAL\QueryValue;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\DBAL\JsonFieldInterface;
 use Glpi\Form\Condition\ConditionHandler\ItemAsTextConditionHandler;
@@ -443,7 +445,6 @@ final class TreeCascadeDropdownQuestion extends QuestionTypeItemDropdown impleme
     public static function getTranslatedItemsCriteria(string $itemtype, array $where): array
     {
         $table = $itemtype::getTable();
-        $name_field = DBmysql::quoteName($table . '.name');
 
         $criteria = [
             'SELECT' => [$table . '.id', $table . '.name'],
@@ -456,14 +457,15 @@ final class TreeCascadeDropdownQuestion extends QuestionTypeItemDropdown impleme
             return $criteria;
         }
 
-        $translated_name = sprintf(
-            "COALESCE(NULLIF(%s, ''), %s)",
-            DBmysql::quoteName('namet.value'),
-            $name_field,
-        );
         $criteria['SELECT'] = [
             $table . '.id',
-            new QueryExpression($translated_name . ' AS ' . DBmysql::quoteName('name')),
+            QueryFunction::coalesce(
+                [
+                    QueryFunction::nullif(new QueryIdentifier('namet.value'), new QueryValue('')),
+                    new QueryIdentifier($table . '.name'),
+                ],
+                'name',
+            ),
         ];
         $criteria['LEFT JOIN'] = [
             'glpi_dropdowntranslations AS namet' => [
@@ -473,14 +475,14 @@ final class TreeCascadeDropdownQuestion extends QuestionTypeItemDropdown impleme
                     [
                         'AND' => [
                             'namet.itemtype' => $itemtype,
-                            'namet.language' => \Session::getLanguage(),
+                            'namet.language' => Session::getLanguage(),
                             'namet.field'    => 'name',
                         ],
                     ],
                 ],
             ],
         ];
-        $criteria['ORDER'] = [new QueryExpression($translated_name . ' ASC')];
+        $criteria['ORDER'] = ['name ASC'];
 
         return $criteria;
     }

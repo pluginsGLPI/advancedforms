@@ -104,7 +104,7 @@
                 </button>
             </div>
         </form>
-        <script type="module">
+        <script nonce="{{ csp_nonce() }}" type="module">
             import { ReservationRequestTimelineActions } from '/plugins/advancedforms/js/modules/ReservationRequestTimelineActions.js?v={{ constant('PLUGIN_ADVANCEDFORMS_VERSION') }}';
             $(function() {
                 new ReservationRequestTimelineActions(

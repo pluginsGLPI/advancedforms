@@ -33,6 +33,7 @@
 
 namespace GlpiPlugin\Advancedforms\Model\QuestionType;
 
+use Session;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\DBAL\JsonFieldInterface;
 use Glpi\Form\Destination\CommonITILField\Category;
@@ -161,7 +162,7 @@ final class ReservationQuestion extends AbstractQuestionType implements Configur
             'allowed_itemtypes' => $config->getAllowedItemtypes(),
             'show_calendar'     => $config->isCalendarEnabled(),
             // Server/session time: the calendar runs in UTC mode, like core planning.
-            'now'               => \Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
+            'now'               => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ]);
     }
 

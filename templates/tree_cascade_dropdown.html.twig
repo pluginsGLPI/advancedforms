@@ -53,7 +53,7 @@
         </select>
     </div>
 
-    <script type="module">
+    <script nonce="{{ csp_nonce() }}" type="module">
     import { AfTreeCascadeDropdown } from '/plugins/advancedforms/js/modules/AfTreeCascadeDropdown.js';
     $(function() {
         new AfTreeCascadeDropdown({
@@ -97,7 +97,7 @@
             </select>
         </div>
 
-        <script type="module">
+        <script nonce="{{ csp_nonce() }}" type="module">
         import { AfTreeCascadeDropdown } from '/plugins/advancedforms/js/modules/AfTreeCascadeDropdown.js';
         $(function() {
             new AfTreeCascadeDropdown({
@@ -138,7 +138,7 @@
 
     <div id="{{ level2_container }}" class="af-tree-next-container"></div>
 
-    <script type="module">
+    <script nonce="{{ csp_nonce() }}" type="module">
     import { AfTreeCascadeDropdown } from '/plugins/advancedforms/js/modules/AfTreeCascadeDropdown.js';
     $(function() {
         new AfTreeCascadeDropdown({

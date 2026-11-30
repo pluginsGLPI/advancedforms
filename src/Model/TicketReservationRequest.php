@@ -150,7 +150,7 @@ final class TicketReservationRequest extends CommonDBChild
             'comment_validation' => $comment,
             // Keep a link back to the created Reservation for traceability and cleanup.
             'reservations_id' => $reservation->getID(),
-            'validation_date' => \Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
+            'validation_date' => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ]);
 
         if ($updated) {
@@ -167,7 +167,7 @@ final class TicketReservationRequest extends CommonDBChild
             'status' => self::STATUS_REFUSED,
             'users_id_validate' => $users_id_validate,
             'comment_validation' => $comment,
-            'validation_date' => \Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
+            'validation_date' => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ]);
 
         if ($updated) {

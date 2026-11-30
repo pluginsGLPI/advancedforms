@@ -33,6 +33,7 @@
 
 namespace GlpiPlugin\Advancedforms\Tests\Service;
 
+use Session;
 use Glpi\Tests\GLPITestCase;
 use Glpi\Toolbox\HttpClient;
 use GLPIKey;
@@ -253,7 +254,7 @@ final class LatestVersionProviderTest extends GLPITestCase
 
         // Cached registration information avoids a call to the registration API
         $_SESSION['glpilanguage'] ??= 'en_GB';
-        $lang = preg_replace('/^([a-z]+)_.+$/', '$1', \Session::getLanguage());
+        $lang = preg_replace('/^([a-z]+)_.+$/', '$1', Session::getLanguage());
         $GLPI_CACHE->set(
             sprintf('registration_%s_%s_informations', sha1(self::REGISTRATION_KEY), $lang),
             ['is_valid' => true, 'validation_message' => null, 'owner' => null, 'subscription' => null],
