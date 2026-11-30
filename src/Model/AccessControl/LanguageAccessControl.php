@@ -49,7 +49,7 @@ use Override;
 
 final class LanguageAccessControl implements ControlTypeInterface
 {
-    public const INPUT_NAME = '_advancedforms_languages';
+    public const string INPUT_NAME = '_advancedforms_languages';
 
     #[Override]
     public function getLabel(): string
@@ -134,7 +134,7 @@ final class LanguageAccessControl implements ControlTypeInterface
 
         // Deny (not Abstain) so the language restricts every other policy:
         // "All users" + this policy means "all users using a listed language".
-        $language = $_SESSION['glpilanguage'] ?? null;
+        $language = \Session::getLanguage();
         if (!in_array($language, $config->getLanguages(), true)) {
             return AccessVote::Deny;
         }

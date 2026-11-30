@@ -52,14 +52,14 @@ use function Safe\preg_split;
  */
 final class SystemInfoParser
 {
-    public const MAX_LENGTH = 200000;
+    public const int MAX_LENGTH = 200000;
 
-    private const MAX_LINE_LENGTH = 2000;
+    private const int MAX_LINE_LENGTH = 2000;
 
-    private const MAX_PLUGINS = 300;
+    private const int MAX_PLUGINS = 300;
 
     /** Single value fields, first match wins. */
-    private const FIELD_PATTERNS = [
+    private const array FIELD_PATTERNS = [
         'glpi_version'     => '/^\s*GLPI:?\s+(\d+\.\d+\.\d+[^\s(]*)/',
         'install_mode'     => '/^\s*Installation mode:\s*(\S+)/',
         'integrity'        => '/^\s*Source Integrity:\s*(.+)$/',
@@ -70,7 +70,7 @@ final class SystemInfoParser
         'db_version'       => '/^\s*Server Version:\s*(.+)$/',
     ];
 
-    private const PLUGIN_PATTERN = '/^\s*(\S+)\s+Name:\s*(.+?)\s+Version:\s*(\S+)\s+State:\s*(.+?)\s+Install Method:\s*(\S+)\s*$/';
+    private const string PLUGIN_PATTERN = '/^\s*(\S+)\s+Name:\s*(.+?)\s+Version:\s*(\S+)\s+State:\s*(.+?)\s+Install Method:\s*(\S+)\s*$/';
 
     /** @return ParsedSystemInfo|null */
     public static function parse(string $raw): ?array

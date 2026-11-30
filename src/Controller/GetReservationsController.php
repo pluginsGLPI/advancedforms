@@ -61,7 +61,7 @@ final class GetReservationsController extends AbstractReservationWidgetControlle
 
         // No lower bound given by the caller: only return current/future slots,
         // never the item's whole reservation history.
-        $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
+        $now = \Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $where = [
             'reservationitems_id' => $reservationitems_id,
             'end' => ['>', $begin !== '' ? $begin : $now],

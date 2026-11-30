@@ -161,7 +161,7 @@ final class ReservationQuestion extends AbstractQuestionType implements Configur
             'allowed_itemtypes' => $config->getAllowedItemtypes(),
             'show_calendar'     => $config->isCalendarEnabled(),
             // Server/session time: the calendar runs in UTC mode, like core planning.
-            'now'               => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+            'now'               => \Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ]);
     }
 

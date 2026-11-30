@@ -41,11 +41,11 @@ use Override;
 #[HasFieldWithQuestionId(self::SPECIFIC_QUESTION_ID)]
 final readonly class PreReservationFieldConfig implements JsonFieldInterface, ConfigFieldWithStrategiesInterface
 {
-    public const STRATEGY = 'strategy';
+    public const string STRATEGY = 'strategy';
 
-    public const SPECIFIC_QUESTION_ID = 'specific_question_id';
+    public const string SPECIFIC_QUESTION_ID = 'specific_question_id';
 
-    public const REQUIRE_APPROVAL = 'require_approval';
+    public const string REQUIRE_APPROVAL = 'require_approval';
 
     public function __construct(
         private PreReservationFieldStrategy $strategy,

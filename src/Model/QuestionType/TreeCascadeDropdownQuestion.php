@@ -473,7 +473,7 @@ final class TreeCascadeDropdownQuestion extends QuestionTypeItemDropdown impleme
                     [
                         'AND' => [
                             'namet.itemtype' => $itemtype,
-                            'namet.language' => $_SESSION['glpilanguage'],
+                            'namet.language' => \Session::getLanguage(),
                             'namet.field'    => 'name',
                         ],
                     ],

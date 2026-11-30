@@ -40,11 +40,11 @@ define('PLUGIN_ADVANCEDFORMS_VERSION', '1.4.0');
 
 // Minimal GLPI version, inclusive
 /** @phpstan-ignore theCodingMachineSafe.function (safe to assume this isn't already defined) */
-define("PLUGIN_ADVANCEDFORMS_MIN_GLPI_VERSION", "12.0.0");
+define("PLUGIN_ADVANCEDFORMS_MIN_GLPI_VERSION", "13.0.0");
 
 // Maximum GLPI version, exclusive
 /** @phpstan-ignore theCodingMachineSafe.function (safe to assume this isn't already defined) */
-define("PLUGIN_ADVANCEDFORMS_MAX_GLPI_VERSION", "12.0.99");
+define("PLUGIN_ADVANCEDFORMS_MAX_GLPI_VERSION", "13.0.99");
 
 /**
  * Init hooks of the plugin.

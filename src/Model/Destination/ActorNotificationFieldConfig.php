@@ -51,13 +51,13 @@ use Override;
 #[HasFieldWithQuestionId(self::DISABLED_QUESTION_IDS, is_array: true, list_of_strategies_field: self::ROLES)]
 final class ActorNotificationFieldConfig implements JsonFieldInterface
 {
-    public const ROLES = 'roles';
+    public const string ROLES = 'roles';
 
-    public const DISABLED_STRATEGIES = 'disabled_strategies';
+    public const string DISABLED_STRATEGIES = 'disabled_strategies';
 
-    public const DISABLED_ACTORS = 'disabled_actors';
+    public const string DISABLED_ACTORS = 'disabled_actors';
 
-    public const DISABLED_QUESTION_IDS = 'disabled_question_ids';
+    public const string DISABLED_QUESTION_IDS = 'disabled_question_ids';
 
     /** @var array<string, ITILActorFieldConfig> */
     private array $actors_configs = [];

@@ -53,13 +53,13 @@ final class TicketReservationRequest extends CommonDBChild
 
     public static string $rightname = 'ticket';
 
-    public const STATUS_WAITING  = 1;
+    public const int STATUS_WAITING  = 1;
 
-    public const STATUS_ACCEPTED = 2;
+    public const int STATUS_ACCEPTED = 2;
 
-    public const STATUS_REFUSED  = 3;
+    public const int STATUS_REFUSED  = 3;
 
-    public const STATUS_CANCELED = 4;
+    public const int STATUS_CANCELED = 4;
 
     #[Override]
     public static function getTable($classname = null): string
@@ -150,7 +150,7 @@ final class TicketReservationRequest extends CommonDBChild
             'comment_validation' => $comment,
             // Keep a link back to the created Reservation for traceability and cleanup.
             'reservations_id' => $reservation->getID(),
-            'validation_date' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+            'validation_date' => \Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ]);
 
         if ($updated) {
@@ -167,7 +167,7 @@ final class TicketReservationRequest extends CommonDBChild
             'status' => self::STATUS_REFUSED,
             'users_id_validate' => $users_id_validate,
             'comment_validation' => $comment,
-            'validation_date' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+            'validation_date' => \Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ]);
 
         if ($updated) {

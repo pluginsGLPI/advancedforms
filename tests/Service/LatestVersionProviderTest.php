@@ -48,9 +48,9 @@ use function Safe\preg_replace;
 
 final class LatestVersionProviderTest extends GLPITestCase
 {
-    private const REGISTRATION_KEY = 'advancedforms-test-registration-key';
+    private const string REGISTRATION_KEY = 'advancedforms-test-registration-key';
 
-    private const GITHUB_RELEASES = [
+    private const array GITHUB_RELEASES = [
         ['tag_name' => '12.0.3', 'prerelease' => false],
         ['tag_name' => '11.0.14-rc1', 'prerelease' => true],
         ['tag_name' => '11.0.13', 'prerelease' => false],
@@ -253,7 +253,7 @@ final class LatestVersionProviderTest extends GLPITestCase
 
         // Cached registration information avoids a call to the registration API
         $_SESSION['glpilanguage'] ??= 'en_GB';
-        $lang = preg_replace('/^([a-z]+)_.+$/', '$1', $_SESSION['glpilanguage']);
+        $lang = preg_replace('/^([a-z]+)_.+$/', '$1', \Session::getLanguage());
         $GLPI_CACHE->set(
             sprintf('registration_%s_%s_informations', sha1(self::REGISTRATION_KEY), $lang),
             ['is_valid' => true, 'validation_message' => null, 'owner' => null, 'subscription' => null],

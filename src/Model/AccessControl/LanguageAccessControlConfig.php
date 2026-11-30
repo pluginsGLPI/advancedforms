@@ -38,7 +38,7 @@ use Override;
 
 final readonly class LanguageAccessControlConfig implements JsonFieldInterface
 {
-    public const KEY_LANGUAGES = 'languages';
+    public const string KEY_LANGUAGES = 'languages';
 
     /** @param string[] $languages GLPI language codes (see LanguageRegistry) */
     public function __construct(
