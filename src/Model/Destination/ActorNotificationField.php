@@ -74,7 +74,7 @@ use User;
 final class ActorNotificationField extends AbstractConfigField
 {
     /** Strategies with a single toggle for all the actors they find. */
-    private const STRATEGY_LEVEL_SOURCES = [
+    private const array STRATEGY_LEVEL_SOURCES = [
         ITILActorFieldStrategy::FORM_FILLER,
         ITILActorFieldStrategy::FORM_FILLER_SUPERVISOR,
         ITILActorFieldStrategy::LAST_VALID_ANSWER,
@@ -83,7 +83,7 @@ final class ActorNotificationField extends AbstractConfigField
     ];
 
     /** Groups have no email followup on an ITIL object. */
-    private const NOTIFIABLE_ITEMTYPES = [User::class, Supplier::class];
+    private const array NOTIFIABLE_ITEMTYPES = [User::class, Supplier::class];
 
     #[Override]
     public function getLabel(): string

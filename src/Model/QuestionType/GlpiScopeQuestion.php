@@ -56,11 +56,11 @@ final class GlpiScopeQuestion extends AbstractQuestionType implements
     ConfigurableItemInterface,
     QuestionTypeValidationInterface
 {
-    public const CORE_VALUE = 'GLPI';
+    public const string CORE_VALUE = 'GLPI';
 
-    private const MAX_VALUES = 50;
+    private const int MAX_VALUES = 50;
 
-    private const MAX_VALUE_LENGTH = 255;
+    private const int MAX_VALUE_LENGTH = 255;
 
     #[Override]
     public function getCategory(): QuestionTypeCategoryInterface

@@ -38,7 +38,7 @@
           data-testid="actor-notification-helper"
           data-bs-toggle="tooltip" data-bs-trigger="hover focus" data-bs-placement="top"
           data-bs-title="{{ helper }}">?</span>
-    <script>
+    <script nonce="{{ csp_nonce() }}">
         (() => {
             const container = document.getElementById('{{ container_id|e('js') }}');
             const helper = container.querySelector('[data-testid="actor-notification-helper"]');

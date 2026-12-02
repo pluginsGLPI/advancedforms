@@ -38,18 +38,18 @@ use Override;
 
 final readonly class TableQuestionConfig implements JsonFieldInterface
 {
-    public const COLUMNS          = 'columns';
+    public const string COLUMNS          = 'columns';
 
     // Column sub-keys
-    public const COL_NAME          = 'name';
+    public const string COL_NAME          = 'name';
 
-    public const COL_QUESTION_TYPE = 'question_type';
+    public const string COL_QUESTION_TYPE = 'question_type';
 
-    public const COL_REQUIRED      = 'required';
+    public const string COL_REQUIRED      = 'required';
 
-    public const COL_ITEMTYPE      = 'itemtype';
+    public const string COL_ITEMTYPE      = 'itemtype';
 
-    public const COL_PATTERN       = 'pattern';
+    public const string COL_PATTERN       = 'pattern';
 
     /**
      * @param array<array{name: string, question_type: string, required: bool, itemtype: string, pattern: string}> $columns

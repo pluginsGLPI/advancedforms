@@ -37,7 +37,7 @@ namespace GlpiPlugin\Advancedforms\Tests;
 final class SystemInfoSamples
 {
     /** GLPI 11.0+ format: escaped content wrapped in <details><pre>. */
-    public const MODERN = <<<TXT
+    public const string MODERN = <<<TXT
 <details><summary>GLPI information</summary><pre>
 GLPI: 11.0.12 (/ =&gt; /var/www/glpi)
 Installation mode: TARBALL
@@ -67,7 +67,7 @@ averyveryverylongpla Name: A very long plugin             Version: 1.0.0        
 TXT;
 
     /** GLPI 10.0 format: unescaped content, no colon after "GLPI". */
-    public const LEGACY = <<<TXT
+    public const string LEGACY = <<<TXT
 <details><summary>GLPI constants</summary><pre>GLPI 10.0.18 (/glpi => /var/www/html/glpi)
 Installation mode: GIT
 Source Integrity: N/A
@@ -77,7 +77,7 @@ formcreator          Name: Form Creator                   Version: 2.13.10      
 TXT;
 
     /** Manual copy of the rendered table: no markup at all. */
-    public const PLAIN = <<<TXT
+    public const string PLAIN = <<<TXT
 GLPI: 12.0.1 (/ => /var/www/glpi)
 Installation mode: DOCKER
 Source Integrity: 2 files changed

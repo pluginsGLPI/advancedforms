@@ -48,21 +48,21 @@ use UnexpectedValueException;
  */
 final readonly class LatestVersionProvider
 {
-    public const STATUS_UP_TO_DATE = 'up_to_date';
+    public const string STATUS_UP_TO_DATE = 'up_to_date';
 
-    public const STATUS_OUTDATED   = 'outdated';
+    public const string STATUS_OUTDATED   = 'outdated';
 
-    public const STATUS_UNKNOWN    = 'unknown';
+    public const string STATUS_UNKNOWN    = 'unknown';
 
-    public const RELEASES_CACHE_KEY           = 'advancedforms_glpi_releases';
+    public const string RELEASES_CACHE_KEY           = 'advancedforms_glpi_releases';
 
-    public const MARKETPLACE_CACHE_KEY_PREFIX = 'advancedforms_marketplace_';
+    public const string MARKETPLACE_CACHE_KEY_PREFIX = 'advancedforms_marketplace_';
 
-    private const GITHUB_RELEASES_URL   = 'https://api.github.com/repos/glpi-project/glpi/releases?per_page=100';
+    private const string GITHUB_RELEASES_URL   = 'https://api.github.com/repos/glpi-project/glpi/releases?per_page=100';
 
-    private const MARKETPLACE_PAGE_SIZE = 200;
+    private const int MARKETPLACE_PAGE_SIZE = 200;
 
-    private const MARKETPLACE_MAX_PAGES = 20;
+    private const int MARKETPLACE_MAX_PAGES = 20;
 
     private const FAILURE_CACHE_TTL     = 5 * MINUTE_TIMESTAMP;
 

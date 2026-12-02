@@ -63,7 +63,7 @@ final class InstallManager
      * technicians would require a custom target resolving the linked ticket, so
      * it is left for admins to add (or a follow-up), not seeded here.
      */
-    private const NOTIFICATIONS = [
+    private const array NOTIFICATIONS = [
         'reservation_request_created' => [
             'name' => 'New pre-reservation request',
             'targets' => [[Notification::AUTHOR, Notification::USER_TYPE]],

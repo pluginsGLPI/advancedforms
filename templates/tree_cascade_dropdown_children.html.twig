@@ -48,7 +48,7 @@
 </div>
 
 {% if not parent_is_selectable and children|length > 0 %}
-<script>
+<script nonce="{{ csp_nonce() }}">
     setTimeout(() => {
         const select = document.getElementById('{{ select_id }}');
         if (select) {

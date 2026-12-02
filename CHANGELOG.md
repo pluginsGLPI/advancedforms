@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - "Email followup" destination field to disable the followup per actor source, with a command to import it from Formcreator
 - Add "Allow specific languages" form access policy
 - Add "GLPI system information" and "GLPI core or plugins concerned" question types
+- GLPI 13 compatibility
 
 ### Fixed
 

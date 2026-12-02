@@ -67,42 +67,42 @@ use User;
 final class ImportFormcreatorActorsNotificationCommand extends AbstractCommand
 {
     /** One config row per imported destination */
-    public const IMPORTED_DESTINATIONS_CONFIG_CONTEXT = 'advancedforms:formcreator_actors_notification';
+    public const string IMPORTED_DESTINATIONS_CONFIG_CONTEXT = 'advancedforms:formcreator_actors_notification';
 
-    private const ACTORS_TABLE = 'glpi_plugin_formcreator_targets_actors';
+    private const string ACTORS_TABLE = 'glpi_plugin_formcreator_targets_actors';
 
-    private const FORMS_TABLE = 'glpi_plugin_formcreator_forms';
+    private const string FORMS_TABLE = 'glpi_plugin_formcreator_forms';
 
-    private const QUESTIONS_TABLE = 'glpi_plugin_formcreator_questions';
+    private const string QUESTIONS_TABLE = 'glpi_plugin_formcreator_questions';
 
     /** Formcreator target itemtype => [target table, destination type] */
-    private const TARGETS = [
+    private const array TARGETS = [
         'PluginFormcreatorTargetTicket'  => ['glpi_plugin_formcreator_targettickets', FormDestinationTicket::class],
         'PluginFormcreatorTargetChange'  => ['glpi_plugin_formcreator_targetchanges', FormDestinationChange::class],
         'PluginFormcreatorTargetProblem' => ['glpi_plugin_formcreator_targetproblems', FormDestinationProblem::class],
     ];
 
     /** PluginFormcreatorTarget_Actor::ACTOR_ROLE_* => actor role */
-    private const ROLES = [
+    private const array ROLES = [
         1 => 'requester',
         2 => 'observer',
         3 => 'assign',
     ];
 
     // PluginFormcreatorTarget_Actor::ACTOR_TYPE_* having an email followup
-    private const ACTOR_TYPE_CREATOR = 1;
+    private const int ACTOR_TYPE_CREATOR = 1;
 
-    private const ACTOR_TYPE_PERSON = 3;
+    private const int ACTOR_TYPE_PERSON = 3;
 
-    private const ACTOR_TYPE_QUESTION_PERSON = 4;
+    private const int ACTOR_TYPE_QUESTION_PERSON = 4;
 
-    private const ACTOR_TYPE_SUPPLIER = 7;
+    private const int ACTOR_TYPE_SUPPLIER = 7;
 
-    private const ACTOR_TYPE_QUESTION_SUPPLIER = 8;
+    private const int ACTOR_TYPE_QUESTION_SUPPLIER = 8;
 
-    private const ACTOR_TYPE_QUESTION_ACTORS = 9;
+    private const int ACTOR_TYPE_QUESTION_ACTORS = 9;
 
-    private const QUESTION_ACTOR_TYPES = [
+    private const array QUESTION_ACTOR_TYPES = [
         self::ACTOR_TYPE_QUESTION_PERSON,
         self::ACTOR_TYPE_QUESTION_SUPPLIER,
         self::ACTOR_TYPE_QUESTION_ACTORS,

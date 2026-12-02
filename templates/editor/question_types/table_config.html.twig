@@ -31,7 +31,7 @@
 
 {% set rand = random() %}
 
-<script>
+<script nonce="{{ csp_nonce() }}">
     window.afTableColumnTypeTemplate = window.afTableColumnTypeTemplate || function (item) {
         const icons = {{ icons_json|raw }};
         if (!item.id || !icons[item.id]) {
@@ -267,7 +267,7 @@
     </div>
 </div>
 
-<script>
+<script nonce="{{ csp_nonce() }}">
     window.select2_configs = window.select2_configs || {};
     window.select2_configs['af-table-type-template-{{ rand }}'] = {
         type: 'adapt',
@@ -281,7 +281,7 @@
     };
 </script>
 
-<script type="module">
+<script nonce="{{ csp_nonce() }}" type="module">
     import { AfTableQuestionConfig } from '/plugins/advancedforms/js/modules/AfTableQuestionConfig.js';
     new AfTableQuestionConfig();
 </script>

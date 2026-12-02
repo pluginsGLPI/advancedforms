@@ -61,7 +61,7 @@ use function Safe\json_encode;
  */
 final class TableQuestionRenderingTest extends AdvancedFormsTestCase
 {
-    private const MODULE_PATH = '/plugins/advancedforms/js/modules/AfTableQuestion.js';
+    private const string MODULE_PATH = '/plugins/advancedforms/js/modules/AfTableQuestion.js';
 
     private TableQuestion $type;
 

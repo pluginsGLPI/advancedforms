@@ -205,7 +205,7 @@
     ></i>
 </div>
 
-<script type="module">
+<script nonce="{{ csp_nonce() }}" type="module">
     import { AfTableQuestion } from '/plugins/advancedforms/js/modules/AfTableQuestion.js';
     const el = document.querySelector('[data-af-table-question="{{ rand_eu|e('js') }}"]');
     if (el) { new AfTableQuestion(el); }

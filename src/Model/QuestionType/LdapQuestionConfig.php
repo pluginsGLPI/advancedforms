@@ -39,11 +39,11 @@ use Override;
 final readonly class LdapQuestionConfig implements JsonFieldInterface
 {
     // Unique reference to hardcoded name used for serialization
-    public const AUTHLDAP_ID = "authldap_id";
+    public const string AUTHLDAP_ID = "authldap_id";
 
-    public const LDAP_FILTER = "ldap_filter";
+    public const string LDAP_FILTER = "ldap_filter";
 
-    public const LDAP_ATTRIBUTE_ID = "ldap_attribute_id";
+    public const string LDAP_ATTRIBUTE_ID = "ldap_attribute_id";
 
     public function __construct(
         private int $authldap_id = 0,

@@ -46,7 +46,7 @@
     <div class="mt-2" data-af-sysinfo-preview aria-live="polite"></div>
 </div>
 
-<script type="module">
+<script nonce="{{ csp_nonce() }}" type="module">
     import { AfSystemInfoQuestion } from '/plugins/advancedforms/js/modules/AfSystemInfoQuestion.js';
     new AfSystemInfoQuestion(document.getElementById('{{ textarea_id }}'));
 </script>

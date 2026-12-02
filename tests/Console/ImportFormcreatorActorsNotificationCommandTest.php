@@ -56,11 +56,11 @@ final class ImportFormcreatorActorsNotificationCommandTest extends MapperTestCas
 {
     use ActorNotificationConfigAssertionsTrait;
 
-    private const ROLE_REQUESTER = 1;
+    private const int ROLE_REQUESTER = 1;
 
-    private const ROLE_OBSERVER = 2;
+    private const int ROLE_OBSERVER = 2;
 
-    private const ROLE_ASSIGN = 3;
+    private const int ROLE_ASSIGN = 3;
 
     public function testDryRunDisplaysChangesWithoutSaving(): void
     {
