@@ -42,7 +42,4 @@
     </label>
 </div>
 
-<script type="module">
-    import { AfGlpiScopeQuestion } from '/plugins/advancedforms/js/modules/AfGlpiScopeQuestion.js';
-    new AfGlpiScopeQuestion(document.getElementById('{{ container_id }}'));
-</script>
+{{ call('Html::script', ['/plugins/advancedforms/js/glpi_scope_end_user.js', {'version': constant('PLUGIN_ADVANCEDFORMS_VERSION')}, false])|raw }}
