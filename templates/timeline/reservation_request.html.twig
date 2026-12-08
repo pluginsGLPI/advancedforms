@@ -104,6 +104,7 @@
                 </button>
             </div>
         </form>
+<<<<<<< HEAD
         <script type="module">
             import { ReservationRequestTimelineActions } from '/plugins/advancedforms/js/modules/ReservationRequestTimelineActions.js?v={{ constant('PLUGIN_ADVANCEDFORMS_VERSION') }}';
             $(function() {
@@ -112,5 +113,10 @@
                 );
             });
         </script>
+=======
+        {% if include_actions_script ?? true %}
+            {{ call('Html::script', ['/plugins/advancedforms/js/reservation_request_timeline.js', {'version': constant('PLUGIN_ADVANCEDFORMS_VERSION')}, false])|raw }}
+        {% endif %}
+>>>>>>> 9c64f3b (Reduce SQL queries of the timeline, reservable items and config reads (#90))
     {% endif %}
 </div>
