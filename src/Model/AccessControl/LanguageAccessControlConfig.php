@@ -31,6 +31,7 @@
  * -------------------------------------------------------------------------
  */
 
+<<<<<<< HEAD:src/Model/AccessControl/LanguageAccessControlConfig.php
 namespace GlpiPlugin\Advancedforms\Model\AccessControl;
 
 use Glpi\DBAL\JsonFieldInterface;
@@ -66,3 +67,15 @@ final readonly class LanguageAccessControlConfig implements JsonFieldInterface
         return $this->languages;
     }
 }
+=======
+/**
+ * Loaded once per timeline, on full pages and on AJAX-reloaded timelines.
+ * The buttons of every reservation request card are handled by a single delegated listener,
+ * set up once: no need to wait for the cards to be in the DOM.
+ */
+(function () {
+    import('/plugins/advancedforms/js/modules/ReservationRequestTimelineActions.js').then(({ ReservationRequestTimelineActions }) => {
+        ReservationRequestTimelineActions.init();
+    });
+})();
+>>>>>>> 9c64f3b (Reduce SQL queries of the timeline, reservable items and config reads (#90)):public/js/reservation_request_timeline.js
