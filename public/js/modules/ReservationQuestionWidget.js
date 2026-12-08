@@ -43,6 +43,10 @@ function loadFullCalendar() {
         const script = document.createElement('script');
         // Relative to this module, with the same cache-busting query string.
         script.src = new URL(`../../lib/fullcalendar/fullcalendar.js${new URL(import.meta.url).search}`, import.meta.url).href;
+        // Without the page nonce, the CSP blocks a script element created from JS.
+        if (CFG_GLPI.csp_nonce) {
+            script.nonce = CFG_GLPI.csp_nonce;
+        }
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
