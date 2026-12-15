@@ -36,7 +36,7 @@ use Glpi\Plugin\HookManager;
 use GlpiPlugin\Advancedforms\Service\InitManager;
 
 /** @phpstan-ignore theCodingMachineSafe.function (safe to assume this isn't already defined) */
-define('PLUGIN_ADVANCEDFORMS_VERSION', '1.4.0');
+define('PLUGIN_ADVANCEDFORMS_VERSION', '1.4.1');
 
 // Minimal GLPI version, inclusive
 /** @phpstan-ignore theCodingMachineSafe.function (safe to assume this isn't already defined) */
@@ -87,6 +87,7 @@ function plugin_version_advancedforms(): array
         'author'         => '<a href="http://www.teclib.com">Teclib\'</a>',
         'license'        => '',
         'homepage'       => '',
+        'csp_compliant'  => true,
         'requirements'   => [
             'glpi' => [
                 'min' => PLUGIN_ADVANCEDFORMS_MIN_GLPI_VERSION,

@@ -46,7 +46,4 @@
     <div class="mt-2" data-af-sysinfo-preview aria-live="polite"></div>
 </div>
 
-<script type="module">
-    import { AfSystemInfoQuestion } from '/plugins/advancedforms/js/modules/AfSystemInfoQuestion.js';
-    new AfSystemInfoQuestion(document.getElementById('{{ textarea_id }}'));
-</script>
+{{ call('Html::script', ['/plugins/advancedforms/js/system_info_end_user.js', {'version': constant('PLUGIN_ADVANCEDFORMS_VERSION')}, false])|raw }}
