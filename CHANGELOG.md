@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [UNRELEASED]
+
+### Fixed
+
+- Faster display of tickets with many reservation requests, of the reservable item list and of the form editor, and fewer SQL queries on every page
+
 ## [1.4.1] - 2026-12-09
 
 ### Added
