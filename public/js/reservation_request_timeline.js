@@ -30,27 +30,12 @@
  */
 
 /**
- * Loaded after each reservation request timeline card, on full pages and on AJAX-reloaded timelines.
- * Idempotent: each card is initialised once.
+ * Loaded once per timeline, on full pages and on AJAX-reloaded timelines.
+ * The buttons of every reservation request card are handled by a single delegated listener,
+ * set up once: no need to wait for the cards to be in the DOM.
  */
 (function () {
-    const ready_attr = 'data-af-reservation-request-timeline-ready';
-
-    const init = () => {
-        const els = [...document.querySelectorAll('[data-af-reservation-request-timeline]:not([' + ready_attr + '])')];
-        if (els.length === 0) {
-            return;
-        }
-        els.forEach((el) => el.setAttribute(ready_attr, ''));
-
-        import('/plugins/advancedforms/js/modules/ReservationRequestTimelineActions.js').then(({ ReservationRequestTimelineActions }) => {
-            els.forEach((el) => new ReservationRequestTimelineActions(el));
-        });
-    };
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init, { once: true });
-    } else {
-        init();
-    }
+    import('/plugins/advancedforms/js/modules/ReservationRequestTimelineActions.js').then(({ ReservationRequestTimelineActions }) => {
+        ReservationRequestTimelineActions.init();
+    });
 })();
